@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lobby designs · Grocery Bot preview</title>
+<link rel="stylesheet" href="static/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #1d1724; color: #fff; font: 16px/1.5 Mulish, system-ui, sans-serif; }
+  main { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+  .kicker { margin: 0; color: #f1c232; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { margin: 6px 0 10px; font-size: clamp(32px, 5vw, 52px); font-weight: 900; line-height: 1; letter-spacing: -.035em; }
+  .lede { max-width: 680px; margin: 0; color: rgba(255, 255, 255, .75); font-weight: 650; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 32px; }
+  article { display: flex; flex-direction: column; padding: 22px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px; background: rgba(255, 255, 255, .05); }
+  article h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+  article h2 span { color: #ff6b81; }
+  article p { margin: 8px 0 0; color: rgba(255, 255, 255, .75); font-size: 15px; }
+  .open { display: inline-block; margin-top: 18px; padding: 12px 18px; border-radius: 6px; background: #c8102e; color: #fff; font-weight: 800; text-decoration: none; text-align: center; }
+  .open:hover { background: #a60d26; }
+  .states { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 14px; font-weight: 700; }
+  .states a { color: rgba(255, 255, 255, .8); }
+  .note { margin-top: 32px; color: rgba(255, 255, 255, .6); font-size: 14px; }
+  .note code { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Grocery Bot · ranked lobby · first draft</p>
+  <h1>Three designs for the lobby list</h1>
+  <p class="lede">Once a ranked match starts, every player sees the list of lobbies. In all three designs the lobby you are racing in comes first and is marked <strong>Your lobby</strong>. Each lobby has a status (Live, Starting, Wave 2, Finished) and a colour for its town.</p>
+  <div class="grid">
+    <article>
+      <h2><span>1</span> Podium</h2>
+      <p>Your lobby takes over the stage: your bots stand on the podium with you in the middle, the town name is the headline and there is one big “Watch your game” button. The other lobbies are a compact list on the right.</p>
+      <a class="open" href="1-podium/">Open design 1</a>
+      <div class="states"><a href="1-podium/?state=starting">Starting</a><a href="1-podium/?state=live">Live</a><a href="1-podium/?state=finished">Finished</a><a href="1-podium/?you=watching">Not racing</a></div>
+    </article>
+    <article>
+      <h2><span>2</span> Pinned</h2>
+      <p>The layout you know, cleaned up: your lobby is a red card pinned to the top of the list with your bots and a full-width watch button. It stays in view while you scroll the other lobbies below it.</p>
+      <a class="open" href="2-pinned/">Open design 2</a>
+      <div class="states"><a href="2-pinned/?state=starting">Starting</a><a href="2-pinned/?state=live">Live</a><a href="2-pinned/?state=finished">Finished</a><a href="2-pinned/?you=watching">Not racing</a></div>
+    </article>
+    <article>
+      <h2><span>3</span> Wall</h2>
+      <p>A wide wall of lobby tiles, like a broadcast control room. Your lobby is the big tile across the top with your bots on a small stage; every other lobby is a tile with its whole roster.</p>
+      <a class="open" href="3-wall/">Open design 3</a>
+      <div class="states"><a href="3-wall/?state=starting">Starting</a><a href="3-wall/?state=live">Live</a><a href="3-wall/?state=finished">Finished</a><a href="3-wall/?you=watching">Not racing</a></div>
+    </article>
+  </div>
+  <p class="note">The pages run the real lobby code from the branch with example players and a fake game server, so nothing here is live. Use the strip at the top of each page to switch design, game state and whether you are racing. Watch and account links only show a note.</p>
+</main>
+</body>
+</html>

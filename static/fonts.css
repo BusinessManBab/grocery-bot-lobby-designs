@@ -1,0 +1,38 @@
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(assets/mulish-0.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url(assets/mulish-1.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url(assets/mulish-2.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 800;
+  font-display: optional;
+  src: url(assets/mulish-3.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Mulish';
+  font-style: normal;
+  font-weight: 900;
+  font-display: optional;
+  src: url(assets/mulish-4.woff2) format('woff2');
+}
+@font-face { font-family: 'Mulish Fallback'; font-weight: 100 500; src: local('Arial'); size-adjust: 103.6%; ascent-override: 97%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Mulish Fallback'; font-weight: 600 700; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 99.8%; ascent-override: 100.7%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Mulish Fallback'; font-weight: 800 900; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 103%; ascent-override: 97.6%; descent-override: 24.3%; line-gap-override: 0%; }

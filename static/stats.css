@@ -1,0 +1,50 @@
+.stat-signin { display: none; margin-top: 28px; padding: 22px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); }
+.stat-signin p { margin: 0 0 14px; color: var(--soft); font-weight: 700; }
+html[data-auth="out"] .stat-signin, html[data-auth="off"] .stat-signin { display: block; }
+html[data-auth="out"] .stat-only, html[data-auth="off"] .stat-only { display: none; }
+.stat-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.stat-tile { min-width: 0; }
+.stat-tile-button, .stat-tile.skeleton { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 70px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 14px; background: var(--panel); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.stat-tile-button:hover { border-color: rgba(255, 255, 255, .35); }
+.stat-tile.on .stat-tile-button { border-color: #fff; background: #352b40; box-shadow: 0 0 0 1px #fff inset; }
+.stat-tile-button:focus-visible, .stat-modes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.stat-tile .stat-icon { width: 44px; height: 44px; }
+.stat-tile.skeleton .stat-icon { display: block; border-radius: 12px; background: rgba(255, 255, 255, .08); }
+.stat-tile.skeleton .shimmer { width: 70%; }
+.stat-tile-text { min-width: 0; }
+.stat-tile-text strong { display: block; font-size: 20px; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-tile-text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.stat-tile-text em { font-style: normal; color: #f6d77e; }
+.stat-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 16px; margin-top: 32px; }
+.stat-head h2 { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -.02em; }
+.stat-head .board-sub { margin-top: 4px; font-size: 14px; }
+.stat-modes { display: inline-flex; padding: 3px; border: 1px solid var(--edge); border-radius: 999px; background: var(--panel); }
+.stat-modes button { min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: none; color: var(--soft); font: 800 13px Mulish, Arial, sans-serif; cursor: pointer; }
+.stat-modes button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.stat-modes button:disabled { opacity: .35; cursor: not-allowed; }
+.st-list { margin: 0; padding: 0; list-style: none; }
+.st-row { display: grid; grid-template-columns: 40px 54px minmax(0, 1fr) 120px; align-items: center; gap: 10px; min-height: 66px; padding: 7px 10px; border-bottom: 1px solid var(--edge); }
+.st-headrow { min-height: 0; margin-top: 16px; padding-block: 6px; border-bottom-color: rgba(255, 255, 255, .18); font-size: 13px; font-weight: 800; color: var(--soft); }
+.st-headrow > :last-child, .st-value { text-align: right; }
+.st-row.me { border-bottom-color: transparent; border-radius: 8px; background: rgba(200, 16, 46, .24); }
+.st-row.skeleton .lb-bot { aspect-ratio: 36 / 43; border-radius: 40%; background: rgba(255, 255, 255, .08); }
+.st-row.skeleton .shimmer { width: min(220px, 70%); }
+.st-value { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.st-games { font-size: 12px; font-weight: 700; color: var(--soft); }
+.medal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 900; color: var(--dusk); }
+.medal.m1 { background: #f6c945; }
+.medal.m2 { background: #dfe5ee; }
+.medal.m3 { background: #eaa46f; }
+@media (max-width: 900px) {
+  .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .stat-tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 6px; scrollbar-width: none; }
+  .stat-tile { flex: none; width: 64%; scroll-snap-align: start; }
+  .stat-tile-button, .stat-tile.skeleton { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; min-height: 60px; padding: 10px; }
+  .stat-tile .stat-icon { width: 32px; height: 32px; }
+  .stat-tile-text strong { font-size: 18px; }
+  .stat-head h2 { font-size: 24px; }
+  .st-row { grid-template-columns: 26px 40px minmax(0, 1fr) 84px; gap: 8px; min-height: 58px; padding-inline: 2px; }
+  .st-value { font-size: 15px; }
+}

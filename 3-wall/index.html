@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.PREVIEW_BASE = "/grocery-bot-lobby-designs/";</script>
+<script src="/grocery-bot-lobby-designs/preview/mock.js"></script>
+<link rel="stylesheet" href="/grocery-bot-lobby-designs/preview/bar.css">
+<meta name="robots" content="noindex">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8102e">
+<meta name="description" content="The ranked Grocery Bot lobby: check-in, live games, results and lobby chat, twice every day.">
+<title>Lobby · Grocery Bot</title>
+<link rel="canonical" href="https://grocerybot.no/lobby">
+<meta property="og:url" content="https://grocerybot.no/lobby">
+<meta property="og:title" content="Lobby · Grocery Bot">
+<meta property="og:description" content="The ranked Grocery Bot lobby: check-in, live games, results and lobby chat, twice every day.">
+<meta name="gb-auth" content="required">
+<meta property="og:image" content="https://grocerybot.no/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://grocerybot.no/og.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grocery Bot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/grocery-bot-lobby-designs/static/assets/grocery-bot-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/grocery-bot-lobby-designs/apple-touch-icon.png">
+<script src="/grocery-bot-lobby-designs/static/auth-hint.js"></script>
+<script src="/grocery-bot-lobby-designs/static/season.js"></script>
+<link rel="preload" href="/grocery-bot-lobby-designs/static/assets/mulish-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/grocery-bot-lobby-designs/static/assets/mulish-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/grocery-bot-lobby-designs/static/assets/mulish-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/grocery-bot-lobby-designs/static/assets/mulish-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/grocery-bot-lobby-designs/static/assets/mulish-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/grocery-bot-lobby-designs/static/fonts.css">
+<link rel="stylesheet" href="/grocery-bot-lobby-designs/static/site.css">
+<link rel="stylesheet" href="/grocery-bot-lobby-designs/static/game.css">
+<script src="/grocery-bot-lobby-designs/static/grocery-bot.js" defer></script>
+<script src="/grocery-bot-lobby-designs/static/page.js" defer></script>
+<link rel="stylesheet" href="/grocery-bot-lobby-designs/static/match-lobby.css">
+<script type="module" src="/grocery-bot-lobby-designs/app/lobby.js"></script>
+</head>
+<body class="pages">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band">
+  <div class="shell band-inner">
+    <div class="brands">
+      <a class="lockup" href="/" aria-label="Grocery Bot home">
+        <img class="mark" src="/grocery-bot-lobby-designs/static/assets/grocery-bot-mark.svg" alt="" width="26" height="34">
+        <span>Grocery Bot</span>
+      </a>
+      <a class="nmiai" href="https://ainm.no" aria-label="Part of NM i AI"><img src="/grocery-bot-lobby-designs/static/assets/nmiai-logo.png" alt="" width="480" height="198"></a>
+    </div>
+    <nav aria-label="Main">
+      <a href="/admin" data-nav-admin>Admin</a>
+      <a class="nav-rules" href="/how-to-play">How to play</a>
+      <a href="/lobby" data-signed-in>Lobby</a>
+      <a href="/leaderboard" data-signed-in>Leaderboard</a>
+      <a href="/stats" data-signed-in>Stats</a>
+      <a class="signin" href="/auth/login?next=/account" data-nav-account><span data-auth-out>Log in</span><span data-auth-in>Account</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="lobby-page" aria-labelledby="match-title">
+  <section id="match-lobby" aria-labelledby="match-title" class="match-lobby is-stage is-loading" data-design="wall">
+    <div class="lobby-stage">
+      <div class="lobby-scene" data-lobby-scene>
+        <picture class="lobby-plate">
+          <source media="(max-width: 720px)" type="image/avif" srcset="/grocery-bot-lobby-designs/static/hero/lobby-phone.avif">
+          <source media="(max-width: 720px)" srcset="/grocery-bot-lobby-designs/static/hero/lobby-phone.jpg">
+          <source type="image/avif" srcset="/grocery-bot-lobby-designs/static/hero/lobby.avif">
+          <img src="/grocery-bot-lobby-designs/static/hero/lobby.jpg" alt="" width="1920" height="1080" decoding="async">
+        </picture>
+        <ul id="match-roster" class="match-roster lobby-lineup" aria-label="Checked-in bots" hidden></ul>
+      </div>
+      <div class="lobby-copy">
+        <header>
+          <h1 id="match-title" class="lobby-title">Ranked lobby</h1>
+          <p id="match-date"></p>
+          <p class="season-banner" id="match-season" hidden></p>
+        </header>
+        <div id="match-mine" class="lobby-mine"></div>
+        <p id="match-status" role="status">Loading match status…</p>
+        <p id="match-count" hidden></p>
+        <p id="match-assignment" role="status" hidden></p>
+        <div id="match-command" hidden>
+          <p>Join from your bot folder.</p>
+          <pre><code>grocerybot ranked</code></pre>
+        </div>
+        <div class="lobby-links">
+          <a class="inline-link" href="/account">Get your API token</a>
+          <a id="match-permalink" class="inline-link" hidden>Link to this match</a>
+        </div>
+        <p id="match-refresh" role="status" hidden></p>
+      </div>
+      <section id="lobby-chat" class="lobby-chat" aria-labelledby="lobby-chat-title" hidden></section>
+    </div>
+    <div class="match-body">
+      <h2 id="match-games-title" class="match-games-title" hidden></h2>
+      <div id="match-games"></div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
